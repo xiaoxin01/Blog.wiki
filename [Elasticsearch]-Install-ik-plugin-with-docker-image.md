@@ -23,3 +23,47 @@ EXPOSE 9200 9300
 The image will build with ik which's version is 5.3.0. You can get which version you should install from here : https://github.com/medcl/elasticsearch-analysis-ik.
 
 Elasticsearch will auto install plugins in the plugins folder, so what you need to do is download plugins to the folder.
+
+# Config the default analyzer for index
+
+1. Create index.
+
+```
+PUT /blog
+```
+
+2. Stop index created above.
+
+You can't change the default analyzer to an opened index, so you must close it first.
+```
+POST /blog/_close
+```
+
+3. Set analyzer
+
+```
+PUT /blog/_settings
+{
+	"index":{
+		"analysis" : {
+            "analyzer" : {
+                "default" : {
+                    "type" : "ik_smart"
+                }
+            }
+        }
+    }
+}
+```
+
+4. Open index
+
+```
+POST /blog/_open
+```
+
+Now you can check whether the default analyzer was changed successfully:
+
+```
+GET /blog/_settings
+```
