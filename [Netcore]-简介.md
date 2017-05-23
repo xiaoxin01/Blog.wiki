@@ -125,3 +125,19 @@ dotnet run
 
     Hello World!
 
+# .NET Core 的不足
+
+* .NET Framework 的API并没有全部移植过来，这代表着部分功能需要自己实现或者引入第三方实现。但随着时间的推移，.NET Core API也在不断丰富，比如 System.​Net.​Mail 已经在2.0版本中加入
+* 如果你的应用程序需要集成一些服务商提供的服务，可能会找不到 .NET Core 版本的API，这意味着需要自己实现或者引入第三方实现，加大工作量。比如，阿里云 OSS 相关的 API 只有 .NET Framework 3.5 的版本
+* 错误信息不友好，部分问题难以从错误信息中找到直观的信息
+* 中文参考内容欠缺，很多问题需要在国外站点才能找到解答，对英文水平要求较高，需要翻墙从Google搜索
+
+# 选择 .NET Core 还是 .NET Framework ？
+
+.NET Core 相比 .NET Framework 最大的变化，是支持 Linux 和 Mac，所以如果你并没有打算将 Server 换成 Linux，则完全没有必要绕远路来使用 .NET Core
+
+如果你有如下的兴趣，则可以选择 .NET Core：
+* 走进开源社区
+* 脱离 Windows Server 和 vs studio
+* 学习和使用Docker，快速打包和部署
+* 在项目中集成敏捷开发，CI
