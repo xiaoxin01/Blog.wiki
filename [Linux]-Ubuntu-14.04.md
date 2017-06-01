@@ -27,3 +27,11 @@ settings->window manager->keyboard，找到 supper+tab，移除快捷键即可
 
     make a backup first
     sudo sed -i 's/BIG-REQUESTS/_IG-REQUESTS/' /usr/lib/x86_64-linux-gnu/libxcb.so.1
+
+9. google chrome
+
+dpkg: dependency problems prevent configuration of google-chrome-stable:
+ google-chrome-stable depends on libappindicator1; however:
+
+sudo apt-get update
+sudo apt-get install libgconf2-4 libnss3-1d libxss1
