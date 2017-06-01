@@ -22,3 +22,8 @@ sudo service xrdp restart
 7. 解決 tab 建自动补全的问题：
 
 settings->window manager->keyboard，找到 supper+tab，移除快捷键即可
+
+8. vs code
+
+    make a backup first
+    sudo sed -i 's/BIG-REQUESTS/_IG-REQUESTS/' /usr/lib/x86_64-linux-gnu/libxcb.so.1
