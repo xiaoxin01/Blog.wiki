@@ -1,19 +1,26 @@
+# 在Ubuntu 14.04 Server版安装桌面及远程连接
+
 1. 安装xRDP及vncserver
 
-sudo apt-get install xrdp
-sudo apt-get install vnc4server tightvncserver 
+```bash
+    sudo apt-get install xrdp
+    sudo apt-get install vnc4server tightvncserver
+```
+
 2. 安装Xfce桌面环境
 
-sudo apt-get install xubuntu-desktop 
+```
+    sudo apt-get install xubuntu-desktop
+```
 3. 设置xRDP
 
-echo xfce4-session >~/.xsession 
+echo xfce4-session >~/.xsession
 4. 设置配置文件
 
 sudo gedit /etc/xrdp/startwm.sh
 在. /etc/X11/Xsession 前一行插入
 
-xfce4-session 
+xfce4-session
 5. 重启 xrdp
 
 sudo service xrdp restart
