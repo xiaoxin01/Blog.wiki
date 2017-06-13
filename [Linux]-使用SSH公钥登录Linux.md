@@ -17,7 +17,7 @@
 
     http://www.putty.org/
 
-注意要下载Windows Installer并安装，而不仅仅下载putty.exe。安装包额外包含：
+**注意要下载Windows Installer并安装**，而不仅仅下载putty.exe。安装包额外包含：
 
 * PuTTYgen.exe（用于生成ssh key）
 * Pageant.exe（用于免密登陆，稍后提到）
@@ -27,7 +27,7 @@
 ## 配置Linux服务器授权key
 
 1. 将上一步生成的公钥，复制到服务器的 ~/.ssh/authroized_keys 文件中
-2. 修改权限，禁止其他用户和组修改该文件信息：chmod 644 ~/.ssh/authroized_keys
+2. 修改权限，禁止其他用户和组修改该文件信息，将自己的公钥加进来登录：chmod 644 ~/.ssh/authroized_keys
 
 ## 配置putty登陆信息及登陆
 
@@ -52,7 +52,7 @@ ssh key都是公钥和私钥成对出现，如果别人仅仅拿到公钥，是�
 
 默认创建的ssh私钥是不带密码的，可以在创建私钥的同时给它加上密码，这样即使别人得到私钥，在不知道密码的情况下仍然无法使用。
 
-但是这又带来一个新的问题：每次登陆又需要输入私钥的密码了。
+但是这又带来一个新的问题：每次登陆需要输入私钥的密码。
 
 # 可以又安全，又方便吗？
 
@@ -61,8 +61,7 @@ Pageant.exe可以用来帮忙做这件事情。它可以将带密码的密钥导
 
 # 参考：
 
-中文版参考：http://blog.csdn.net/shiqidide/article/details/8110958
-
-英文版参考：https://www.howtogeek.com/66776/how-to-remotely-copy-files-over-ssh-without-entering-your-password/
-
-https://www.howtogeek.com/125364/how-to-ssh-hop-with-key-forwarding-from-windows/
+* https://www.howtogeek.com/66776/how-to-remotely-copy-files-over-ssh-without-entering-your-password/
+* https://www.howtogeek.com/125364/how-to-ssh-hop-with-key-forwarding-from-windows/
+* http://blog.csdn.net/shiqidide/article/details/8110958
+* http://www.cnblogs.com/hukey/p/6248468.html
