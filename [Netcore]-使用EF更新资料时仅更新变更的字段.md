@@ -92,3 +92,18 @@ public virtual void DetectChanges(InternalEntityEntry entry)
 
     https://github.com/aspnet/EntityFramework/blob/ab9c919d2496ae7e655331328483b634dc3a4f7b/src/EFCore/ChangeTracking/Internal/ChangeDetector.cs#L121
 
+# 有没有什么更简单的方法？
+
+上面的方法，要对entity的每个属性都进行赋值，操作比较繁琐，也不是一个优秀码农想要的。
+
+这里可以使用 AutoMapper 包来简化操作，它可以帮助我们将一个对象映射到另一个对象，简化后的代码如下（Initialize方法可以放入statup.cs中，执行一次就好）：
+
+```c#
+AutoMapper.Mapper.Initialize(cfg => cfg.CreateMap<Article, Article>());
+AutoMapper.Mapper.Map(item, existItem);
+```
+
+AutoMapper 的 github 地址如下：
+
+    https://github.com/AutoMapper/AutoMapper
+
