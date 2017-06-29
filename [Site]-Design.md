@@ -28,3 +28,8 @@ https://htmlstream.com/preview/unify-v1.9.8/feature_header_v6_classic_white.html
 
 https://htmlstream.com/preview/unify-v1.9.8/Blog-Magazine/blog_page_layouts3.html
 https://htmlstream.com/preview/unify-v1.9.8/Blog-Magazine/blog_page_layouts4.html
+https://htmlstream.com/preview/unify-v1.9.8/Blog-Magazine/index.html
+
+# Material Design
+
+http://demos.creative-tim.com/material-kit-pro/sections.html
