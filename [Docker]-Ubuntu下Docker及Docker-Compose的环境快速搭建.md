@@ -40,6 +40,27 @@ wily(15.10)
 
 > 参考：http://mirrors.163.com/.help/ubuntu.html
 
+## 让docker命令可以直接使用而无须加sudo
+
+从0.5.2开始docker的守护进程总是以root用户来运行。docker守护进程绑定的是Unix的socket而不是一个TCP端口。Unix的socket默认属于root用户，所以，使用docker时必须加上sudo。
+
+从0.5.3开始，创建一个名为docker组，然后将用户加入这个组内。当docker守护进程启动时，它会把Unix的读写权限赋予docker组。这样，当你作为docker组内用户使用docker客户端时，你就无须使用sudo了。
+
+```bash
+# Add the connected user "${USER}" to the docker group.
+# Change the user name to match your preferred user.
+# You may have to logout and log back in again for
+# this to take effect.
+sudo gpasswd -a ${USER} docker
+
+# Restart the docker daemon.
+sudo service docker restart
+```
+
+运行完指令之后，退出重新登录，就可以直接使用docker命令了，验证一下是否完成：
+
+    docker --version
+
 # 安装docker-compose
 
 运行命令
