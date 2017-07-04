@@ -92,8 +92,6 @@ server {
 
     location /{
         proxy_pass http://web:5000;
-        proxy_set_header Host $host;
-        proxy_set_header X-Real-IP $remote_addr;
     }
 }
 ```
