@@ -1,27 +1,37 @@
-1. nginx 配置：
+> 本文介绍如何使用 Nginx, Mysql, Php 的Docker镜像快速搭建 CraftCMS站点
 
-Dockerfile
+Craft CMS 是一个PHP开发的，以内容导向的内容管理系统，号称是让开发者和内容管理人员用起来会觉得很愉快，官方网站在这里：https://craftcms.com/
+
+它的环境主要是依赖PHP的一些扩展包，详情在这里：https://craftcms.com/docs/requirements
+
+作为一个优秀的程序猿，我们当然不会愿意慢慢的手动搭建这些环境，利用Docker的镜像服务，可以很方便的构建出Craft CMS站点，组成如下：
+
+1. 代理服务器用Nginx
+2. 运行环境用 php-fpm
+3. 数据库用Mysql
+
+# 下载 Craft CMS源码及配置
+
+直接可以从官网上找到最新版本的下载地址，这里以2.6版本为例：
+
+```bash
+wget https://download.craftcdn.com/craft/2.6/2.6.2986/Craft-2.6.2986.zip
+unzip -d craftwww Craft-2.6.2986.zip
+chmod -R 777 craftwww/craft/app
+chmod -R 777 craftwww/craft/config
+chmod -R 777 craftwww/craft/storage
 ```
-FROM nginx:alpine
 
-MAINTAINER Mahmoud Zalt <mahmoud@zalt.me>
+# docker的目录结构：
 
-ADD nginx.conf /etc/nginx/
-ADD www.conf /etc/nginx/sites-available/
 
-RUN apk update \
-    && apk upgrade \
-    && apk add --no-cache bash \
-    && adduser -D -H -u 1000 -s /bin/bash www-data \
-    && rm /etc/nginx/conf.d/default.conf \
-    && echo "upstream php-upstream { server php:9000; }" > /etc/nginx/conf.d/upstream.conf
 
-CMD ["nginx"]
+# Nginx 配置：
 
-EXPOSE 80 443
-```
+我们把Nginx的主配置文件和站点的配置文件分开
 
-nginx.conf
+## Nginx配置文件nginx.conf：
+
 ```
 user www-data;
 worker_processes 4;
@@ -55,7 +65,8 @@ http {
 daemon off;
 ```
 
-www.conf
+## 站点配置文件：craft.conf
+
 ```
 server {
   listen 80 default_server;
@@ -79,11 +90,6 @@ server {
   location ~ /\.ht {
     deny all;
   }
-
-  # ============================================
-  # Setup HTTP caching
-  # ref: https://github.com/appleboy/server-configs/blob/master/nginx/h5bp/location/expires.conf
-  # ============================================
 
   # cache.appcache, your document html and data
   location ~* \.(?:manifest|appcache|html?|xml|json)$ {
@@ -117,14 +123,33 @@ server {
     access_log off;
     add_header Cache-Control "public";
   }
-
-  # ============================================
-  # End Setup HTTP caching
-  # ============================================
 }
 ```
 
-php 的dockerfile
+## Nginx的构建文件：Dockerfile
+
+```
+FROM nginx:alpine
+
+MAINTAINER Mahmoud Zalt <mahmoud@zalt.me>
+
+ADD nginx.conf /etc/nginx/
+ADD craft.conf /etc/nginx/sites-available/
+
+RUN apk update \
+    && apk upgrade \
+    && apk add --no-cache bash \
+    && adduser -D -H -u 1000 -s /bin/bash www-data \
+    && rm /etc/nginx/conf.d/default.conf \
+    && echo "upstream php-upstream { server php:9000; }" > /etc/nginx/conf.d/upstream.conf
+
+CMD ["nginx"]
+
+EXPOSE 80 443
+```
+
+# php 的构建文件，包含扩展包：dockerfile
+
 ```
 FROM php:7.0-fpm
 
@@ -185,7 +210,8 @@ CMD ["php-fpm"]
 EXPOSE 9000
 ```
 
-一键启动的docker-compose.yml
+# docker编排文件：docker-compose.yml
+
 ```
 version: '2'
 
@@ -221,7 +247,7 @@ services:
     ports:
       - "3308:3306"
     environment:
-      - MYSQL_ROOT_PASSWORD=mediatekwww
+      - MYSQL_ROOT_PASSWORD=craft
     links:
       - php
 
@@ -235,3 +261,28 @@ services:
     volumes:
       - ./data/mysql:/var/lib/mysql
 ```
+
+# 启动容器
+
+进入docker目录，运行
+
+  docker-compose up -d -p craftwww
+
+# 建立db
+
+进入 mysql 容器，建立db：
+
+  CREATE DATABASE IF NOT EXISTS craftwww CHARACTER SET utf8 COLLATE utf8_unicode_ci;
+
+# 配置craft cms的db链接
+
+修改 craft/config/db.php文件，配置为 mysql 容器
+
+# 访问站点及配置
+
+上述一切完成之后，访问下面链接会对站点进行初始化：
+
+  http://ip:8001/admin
+
+看到如下界面就说明成功了：
+
