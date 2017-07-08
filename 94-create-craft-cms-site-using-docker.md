@@ -65,7 +65,7 @@ http {
 daemon off;
 ```
 
-## 站点配置文件：craft.conf
+## 站点配置文件：www.conf
 
 ```
 server {
@@ -134,7 +134,7 @@ FROM nginx:alpine
 MAINTAINER Mahmoud Zalt <mahmoud@zalt.me>
 
 ADD nginx.conf /etc/nginx/
-ADD craft.conf /etc/nginx/sites-available/
+ADD www.conf /etc/nginx/sites-available/
 
 RUN apk update \
     && apk upgrade \
