@@ -19,20 +19,21 @@
 <?xml version="1.0" encoding="utf-8"?>
 <package xmlns="http://schemas.microsoft.com/packaging/2012/06/nuspec.xsd">
   <metadata>
-    <id>testnuget</id>
+    <id>Supperxin.SendCloud</id>
     <version>1.0.0</version>
-    <authors>testnuget</authors>
-    <owners>testnuget</owners>
+    <authors>Supperxin.SendCloud</authors>
+    <owners>Supperxin.SendCloud</owners>
     <requireLicenseAcceptance>false</requireLicenseAcceptance>
     <description>Package Description</description>
     <dependencies>
       <group targetFramework=".NETStandard1.4">
         <dependency id="NETStandard.Library" version="1.6.1" exclude="Build,Analyzers" />
+        <dependency id="Newtonsoft.Json" version="9.0.1" exclude="Build,Analyzers" />
       </group>
     </dependencies>
   </metadata>
   <files>
-    <file src="xxx\testnuget\bin\Debug\netstandard1.4\testnuget.dll" target="lib\netstandard1.4\testnuget.dll" />
+    <file src="xxx\Supperxin.SendCloud\src\Supperxin.SendCloud\bin\Debug\netstandard1.4\Supperxin.SendCloud.dll" target="lib\netstandard1.4\Supperxin.SendCloud.dll" />
   </files>
 </package>
 ```
@@ -42,7 +43,7 @@
 Attribute/NuSpec Value| MSBuild Property | Default | Notes
 --- | --- | --- | ---
 Id|PackageId|AssemblyName|$(AssemblyName) from msbuild
-Version|PackageVersion|Version|New $(Version) property from msbuild, is semver compatible. Could be “1.0.0”, “1.0.0-beta”, or “1.0.0-beta-00345”. 
+Version|PackageVersion|Version|New $(Version) property from msbuild, is semver compatible. Could be “1.0.0”, “1.0.0-beta”, or “1.0.0-beta-00345”.
 Authors|Authors|username of the current user will be the default value|
 Title|Title|empty|
 Owners|N/A|Not present in NuSpec|
@@ -73,11 +74,11 @@ PackageType|`<PackageType>DotNetCliTool, 1.0.0.0;Dependency, 2.0.0.0</PackageTyp
     <Authors>Supperxin</Authors>
     <Title>Test for Nuget package</Title>
     <Description>This is a test nuget package.</Description>
-    <PackageIconUrl>https://www.apple.com/ac/structured-data/images/knowledge_graph_logo.png</PackageIconUrl>
-    <PackageProjectUrl>http://www.baidu.com</PackageProjectUrl>
-    <RepositoryUrl>http://www.google.com</RepositoryUrl>
+    <PackageIconUrl>http://cdn.supperxin.com/images/upload/2017/7/7c120726-c8ca-499f-a974-e896e308bfa0.jpg</PackageIconUrl>
+    <PackageProjectUrl>https://github.com/xiaoxin01/Supperxin.SendCloud</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/xiaoxin01/Supperxin.SendCloud</RepositoryUrl>
   </PropertyGroup>
-  
+
 
 </Project>
 ```
@@ -88,24 +89,25 @@ PackageType|`<PackageType>DotNetCliTool, 1.0.0.0;Dependency, 2.0.0.0</PackageTyp
 <?xml version="1.0" encoding="utf-8"?>
 <package xmlns="http://schemas.microsoft.com/packaging/2012/06/nuspec.xsd">
   <metadata>
-    <id>supperxin.test</id>
+    <id>Supperxin.SendCloud</id>
     <version>1.0.1</version>
-    <title>Test for Nuget</title>
+    <title>Send mail package for SendCloud</title>
     <authors>Supperxin</authors>
     <owners>Supperxin</owners>
     <requireLicenseAcceptance>false</requireLicenseAcceptance>
-    <projectUrl>http://www.baidu.com/</projectUrl>
-    <iconUrl>https://www.apple.com/ac/structured-data/images/knowledge_graph_logo.png</iconUrl>
-    <description>First time to test nuget perpoty</description>
-    <repository url="http://www.google.com" />
+    <projectUrl>https://github.com/xiaoxin01/Supperxin.SendCloud</projectUrl>
+    <iconUrl>http://cdn.supperxin.com/images/upload/2017/7/7c120726-c8ca-499f-a974-e896e308bfa0.jpg</iconUrl>
+    <description>This is a package for send mail using sendcloud service</description>
+    <repository url="https://github.com/xiaoxin01/Supperxin.SendCloud" />
     <dependencies>
       <group targetFramework=".NETStandard1.4">
         <dependency id="NETStandard.Library" version="1.6.1" exclude="Build,Analyzers" />
+        <dependency id="Newtonsoft.Json" version="9.0.1" exclude="Build,Analyzers" />
       </group>
     </dependencies>
   </metadata>
   <files>
-    <file src="xxx\testnuget\bin\Debug\netstandard1.4\testnuget.dll" target="lib\netstandard1.4\testnuget.dll" />
+    <file src="xxx\Supperxin.SendCloud\src\Supperxin.SendCloud\bin\Debug\netstandard1.4\Supperxin.SendCloud.dll" target="lib\netstandard1.4\Supperxin.SendCloud.dll" />
   </files>
 </package>
 ```
@@ -114,14 +116,31 @@ PackageType|`<PackageType>DotNetCliTool, 1.0.0.0;Dependency, 2.0.0.0</PackageTyp
 
 发布 Nuget package的命令格式如下：
 
-    dotnet nuget push [xxxx.nupkg] [api key] -Source https://www.nuget.org/api/v2/package
+    dotnet nuget push [xxxx.nupkg] -k [api key] -s https://www.nuget.org/api/v2/package
 
 api key 可以在 Nuget 网站上注册账号之后获得：
 
 图片：
 
+![](http://cdn.supperxin.com/images/upload/2017/7/6df342ae-116e-472b-be89-a22d45cec059.jpg)
+
+
+发布完成之后，可以在网站上看到 Package 的信息：
+
+![](http://cdn.supperxin.com/images/upload/2017/7/a6d327a5-d2b8-4d8b-9441-e3acc9330e32.jpg)
+
+注意，Package需要等 Nuget 完成索引之后才能被其他人使用，
+
+
 # 调用 Nuget package
 
+索引完成之后，就可以通过Nuget Package Manager搜索和下载了，完成之后，Package的应用会自动添加到 csproj 文件中，dotnet restore之后就可以使用了。
+
+![](http://cdn.supperxin.com/images/upload/2017/7/9d2f7847-75ac-4245-b495-56520d8b18b3.jpg)
+
+![](http://cdn.supperxin.com/images/upload/2017/7/78dda118-d44d-47ef-be25-2d8990d71b2a.jpg)
+
+![](http://cdn.supperxin.com/images/upload/2017/7/b97d015b-1732-489f-902a-b815650019cf.jpg)
 
 # 参考：
 

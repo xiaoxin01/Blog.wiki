@@ -1,5 +1,3 @@
-> 本文介绍如何使用Craft CMS的Template功能来搭建blog模型
-
 Craft CMS站点的搭建可以参考这篇：[使用Docker镜像服务来搭建 craft cms 站点](/Coding/Details/setup-craftcms-using-docker)
 
 # Template功能简介
@@ -14,19 +12,19 @@ Template的保存位置在：craft/templates，可以在此目录下任意建立
 
 blog需要的栏位：Title, Body, Tag, Published, PublishDate：
 
-图片
+![](http://cdn.supperxin.com/images/upload/2017/7/ece1f056-1a51-4a04-9544-5414a0bb182f.jpg)
 
 # 创建Section
 
 创建名为Blog的section，并将如下选项去除： Entries in this section have their own URLs
 
-图片
+![](http://cdn.supperxin.com/images/upload/2017/7/1298ca06-08b7-45f5-81b8-4c27fa89a935.jpg)
 
 # 添加field到section
 
 编辑section的Entry Types，将之前添加的栏位全部添加进来。
 
-图片
+![](http://cdn.supperxin.com/images/upload/2017/7/ec7c90ed-aeaf-4c8a-a37f-4846039d00ae.jpg)
 
 # 添加template
 
@@ -74,11 +72,13 @@ details.html，用于呈现blog内容，内容如下：
 
 在route中添加：blog/slug --> blog/details的映射关系，这样就可以通过/blog/slug来访问一篇具体的blog。
 
-图片
+![](http://cdn.supperxin.com/images/upload/2017/7/91daf7a8-9056-416e-b2e4-8cd26a06248f.jpg)
 
 # 最终的呈现效果如下：
 
-图片
+![](http://cdn.supperxin.com/images/upload/2017/7/d0b41486-ac99-4dcf-8351-96456517569b.jpg)
+
+![](http://cdn.supperxin.com/images/upload/2017/7/ff3147d3-5f69-4a4f-90c1-2154e83360b4.jpg)
 
 # 参考：
 
