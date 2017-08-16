@@ -1,5 +1,3 @@
-> CraftCMS 使用 twig 来解析 Template，对于一些场景的使用，比如生成Navigation，如果没有做优化，会导致网站的效能低下
-
 # 网站效能低下的原因
 
 如果网站的Navigation是根于structure结构的entities生成，生成时又多次进行数据库查询，则整个Navigation的生成会产生多次数据库查询。
@@ -30,11 +28,11 @@ template cache存储在db的templatecaches, templatecacheelements， templatecac
 
 在某个项目中，某个页面的query次数在添加cache前后的变化如下：
 
-图片
+![](http://cdn.supperxin.com/images/upload/2017/8/ad990be7-8e10-441e-8a99-f8f2bceba7eb.jpg)
 
 开启devMode之后Craft做了哪些改变，可以参照：
 
-    https://craftcms.com/support/dev-mode
+> https://craftcms.com/support/dev-mode
 
 ## 重构代码
 
