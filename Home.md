@@ -1,14 +1,3 @@
-Welcome to the Blog wiki!
+# 开源协议
 
-```c#
-String url = string.Format("{0}{1}", GeetestLib.apiUrl, GeetestLib.validateUrl);
-            using (var httpClient = new HttpClient())
-            using(var httpContent = new StringContent(data, Encoding.UTF8,  "application/x-www-form-urlencoded"))
-            {
-                //httpContent.Headers.Add("Content-Type", "application/x-www-form-urlencoded");
-                var response = httpClient.PostAsync(url, httpContent).Result;
-                string retString = response.Content.ReadAsStringAsync().Result;
-
-                return retString;
-            }
-```
+http://dl2.iteye.com/upload/attachment/0047/4142/d770c85a-49b7-3c7f-8ae2-cbb6451e00d8.png
