@@ -193,6 +193,8 @@ and et.fieldLayoutId = flf.layoutId
 and flf.fieldId = f.id
 and f.`type` not in ('Matrix', 'Assets', 'Entries')) t1);
 
+SET @fields = CONCAT('c.locale, c.title, ', @fields);
+
 SET @query_string = CONCAT('Create TEMPORARY table execute_report ', '(select ', @fields,' from 
 craft_sections s,
 craft_entrytypes et,
