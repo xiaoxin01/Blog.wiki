@@ -1,12 +1,12 @@
-# About TIOBI
+# About TIOBE
 
-TIOBI是一家专门评估和跟踪代码质量的公司，他们通过被广泛认可的代码标准来衡量代码的质量。至今为止，TIOBE每天为其客户全球实时检查超过8.72亿行代码。
+TIOBE是一家专门评估和跟踪代码质量的公司，他们通过被广泛认可的代码标准来衡量代码的质量。至今为止，TIOBE每天为其客户全球实时检查超过8.72亿行代码。
 
-[TIOBI官网](https://www.tiobe.com)
+[TIOBE官网](https://www.tiobe.com)
 
-# About TIOBI Index
+# About TIOBE Index
 
-可以从下面链接查看 TIOBI 编程语言排名索引的定义：
+可以从下面链接查看 TIOBE 编程语言排名索引的定义：
 
     https://www.tiobe.com/tiobe-index/programming-languages-definition/
 
@@ -31,7 +31,7 @@ TIOBI是一家专门评估和跟踪代码质量的公司，他们通过被广泛
 
 可以看到，大头来自于Google，超过 54% 的比重
 
-# TIOBI Index
+# TIOBE Index
 
 通过这个数据，可以用来检阅开发者的编程技能能否跟上趋势，或是否有必要作出战略改变，以及什么编程语言是应该及时掌握的。观察认为，该指数反应的虽并非当前最流行或应用最广的语言，但对世界范围内开发语言的走势仍具有重要参考意义。
 
