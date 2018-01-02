@@ -5,3 +5,7 @@
 # libcurl
 
     http://www.codepool.biz/build-use-libcurl-vs2015-windows.html
+
+# 测试 smtp service
+
+    https://www.smtper.net/
