@@ -31,6 +31,7 @@ Path添加：%JAVA_HOME%/bin
 
 ```
 郑州大学开源镜像站：mirrors.zzu.edu.cn
+东软信息学院镜像站：mirrors.neusoft.edu.cn
 ```
 
 图
