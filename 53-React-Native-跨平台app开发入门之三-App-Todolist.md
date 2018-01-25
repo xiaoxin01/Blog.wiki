@@ -1,4 +1,4 @@
-> React-Native-跨平台app开发入门 介绍了如何使用 create-react-native-app 来新建 app 项目及使用 expo 来查看效果，本篇介绍创建一个简单的 TodoList app
+> [React-Native-跨平台app开发入门](/Coding/Details/react-native-app-get-started) 介绍了如何使用 create-react-native-app 来新建 app 项目及使用 expo 来查看效果，本篇介绍创建一个简单的 TodoList app
 
 # 效果
 
