@@ -9,3 +9,7 @@
 # 测试 smtp service
 
     https://www.smtper.net/
+
+# can i use?
+
+    https://caniuse.com
