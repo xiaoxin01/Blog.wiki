@@ -185,8 +185,50 @@ FATA[0000] Unsupported Docker version found [18.06.0-ce], supported versions are
 ignore_docker_version: true
 ```
 
+# 安装k8s命令行工具 kubectl
+
+ubuntu 执行如下命令安装 kubectl：
+
+```bash
+sudo apt-get update && sudo apt-get install -y apt-transport-https
+curl -s https://packages.cloud.google.com/apt/doc/apt-key.gpg | sudo apt-key add -
+sudo touch /etc/apt/sources.list.d/kubernetes.list 
+echo "deb http://apt.kubernetes.io/ kubernetes-xenial main" | sudo tee -a /etc/apt/sources.list.d/kubernetes.list
+sudo apt-get update
+sudo apt-get install -y kubectl
+```
+
+登录 rancher 控制台，在默认的 local cluster 页面，点击 “kubeconfig file”，可以看到该集群的配置文件，类似：
+
+```yaml
+apiVersion: v1
+kind: Config
+clusters:
+- name: "local"
+  cluster:
+    server: "xxxx"
+    api-version: v1
+    certificate-authority-data: "xxxx"
+
+users:
+- name: "xxxx"
+  user:
+    token: "xxxx"
+
+contexts:
+- name: "local"
+  context:
+    user: "xxxx"
+    cluster: "local"
+
+current-context: "local"
+```
+
+将其内容复制到文件 ~/.kube/config ，然后就可以用 kubectl 获取集群信息了。
+
 # 参考：
 
 * [install rancher](https://rancher.com/docs/rancher/v2.x/en/installation/ha-server-install)
 * [cert create](https://gist.github.com/superseb/f129ad4204ca119249db00965acf657a)
-
+* [Install kubectl](https://kubernetes.io/docs/tasks/tools/install-kubectl/#install-kubectl)
+* [Accessing Clusters with kubectl and a kubeconfig File](https://rancher.com/docs/rancher/v2.x/en/k8s-in-rancher/kubectl/#accessing-clusters-with-kubectl-shell)
