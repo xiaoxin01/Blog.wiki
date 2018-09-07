@@ -149,6 +149,10 @@ input {
         jdbc_default_timezone => "Asia/Shanghai"
         statement => "xxx"
         jdbc_fetch_size => 10000
+        use_column_value => true
+        tracking_column => "modified"
+        tracking_column_type => "timestamp"
+        last_run_metadata_path => "/usr/share/logstash/state/xxx_jdbc_state"
     }
 }
 output {
