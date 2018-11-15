@@ -91,6 +91,15 @@ Name输入service_name, Query输入
 
 然后就可以通过选择看板的 service 下拉选单来查看不同 service 的内存状况了。
 
+## 权限
+
+Grafana提供folder和dashboard两个级别的权限，默认是允许匿名访问的，即所有人都可以访问看板信息。如果 kubernetes 有不同的 team 需要查看不同的 service信息，则需要区分权限。
+
+比较好的做法是通过folder来区分权限。
+
+### 屏蔽 kubernetes 集群信息的看板
+
+默认的看板所在的folder是无法更改权限的，可以新建一个folder，然后将默认的看板全部移动到该folder下，然后再设定该folder的权限为不允许匿名访问。
 
 # 参考
 
