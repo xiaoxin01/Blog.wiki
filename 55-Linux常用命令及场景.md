@@ -1,5 +1,10 @@
 55 Linux常用命令及场景
 
+# 获取脚本运行目录
+
+    dir=$(dirname $0)
+    echo $dir
+
 # 下载并解压
 
     curl ${url} | tar -xz -C ./tmp/
