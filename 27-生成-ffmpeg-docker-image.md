@@ -40,14 +40,38 @@ COPY --from=publish /app .
 ENTRYPOINT ["dotnet", "xxx.dll"]
 ```
 
-## 改进空间
+## 优化Image大小
 
 目前通过这种方法生成的Image解压后的大小在800M左右，还有不少优化空间。
 
-后续可以参考：
+参考了大神的Dockerfile之后，结合Docker的Stage功能，最后将Image优化为200M左右的大小：
 
-https://hub.docker.com/r/jrottenberg/ffmpeg/
+```Dockerfile
+FROM jrottenberg/ffmpeg:4.0-scratch AS ffmpegbase
+
+FROM microsoft/dotnet:2.2-runtime AS base
+WORKDIR /app
+
+FROM microsoft/dotnet:2.2-sdk AS build
+WORKDIR /src
+COPY src/VideoAgent/VideoAgent.csproj src/VideoAgent/
+COPY src/VideoLib/VideoLib.csproj src/VideoLib/
+RUN dotnet restore src/VideoAgent/VideoAgent.csproj
+COPY . .
+WORKDIR /src/src/VideoAgent
+RUN dotnet build VideoAgent.csproj -c Release -o /app
+
+FROM build AS publish
+RUN dotnet publish VideoAgent.csproj -c Release -o /app
+
+FROM base AS final
+WORKDIR /app
+COPY --from=ffmpegbase / /
+COPY --from=publish /app .
+ENTRYPOINT ["dotnet", "VideoAgent.dll"]
+```
 
 ## 参考
 
 * [ffmpeg-latest-in-docker-or-ubuntu-16-04](https://medium.com/@ratulbasak93/ffmpeg-latest-in-docker-or-ubuntu-16-04-4bd7ea750ca1)
+* [ffmpeg docker](https://hub.docker.com/r/jrottenberg/ffmpeg/)
