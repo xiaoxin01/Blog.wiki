@@ -73,11 +73,69 @@
 
 ## 如何索引带权限的资料？
 
-传送门：
+以logstash抓取db资料为例，首先db中生成如下格式的资料：
+
+| id  | title | content   | security_users | security_groups | modified  | deleted |
+| --- | ----- | --------- | -------------- | --------------- | --------- | ------- |
+| 1   | data1 | content 1 | user1,user2,   | group1,group2   | 2019/6/14 | false   |
+| 2   | data2 | content 2 | user3,user4,   | group3,group4   | 2019/6/12 | false   |
+| 3   | data3 | content 3 | user5,user6,   | group5,group6   | 2019/6/13 | false   |
+
+然后配置logstash的config，添加security_data字段，并将security_users和security_groups转换为array。
+
+modified栏位主要用于增量抓取数据，避免每次logstash启动时扫描全表。
+
+```json
+input {
+    jdbc {
+        jdbc_driver_library => "/usr/share/java/mssql-jdbc-7.0.0.jre8.jar"
+        jdbc_driver_class => "com.microsoft.sqlserver.jdbc.SQLServerDriver"
+        jdbc_connection_string => "${JDBC_CONNECTION_STRING}"
+        jdbc_user => "${JDBC_USER}"
+        jdbc_password => "${JDBC_PASSWORD}"
+        schedule => "0 1 * * *"
+        jdbc_default_timezone => "Asia/Shanghai"
+        statement => "${JDBC_STATEMENT}"
+        use_column_value => true
+        tracking_column => "modified"
+        tracking_column_type => "timestamp"
+        jdbc_fetch_size => 2000        
+        last_run_metadata_path => "/usr/share/logstash/state/state"
+    }
+}
+filter {
+  mutate {
+    add_field => {
+      "security_data" => "true"
+    }
+    convert => {
+      "deleted" => "boolean"
+    }
+  }
+  mutate {
+    split => {
+        "security_users" => ","
+        "security_groups" => ","
+    }
+  }
+  mutate { uppercase => [ "users_id", "groups_id" ] }
+}
+output {
+    elasticsearch {
+        index => "${ELASTICSEARCH_INDEX}"
+        document_id => "%{id}"
+        hosts => "${ELASTICSEARCH_HOSTS}"
+        user => "${ELASTICSEARCH_USER}"
+        password => "${ELASTICSEARCH_PASSWORD}"
+    }
+}
+```
 
 ## 如何获取人员的权限信息？
 
-传送门：
+可以单独搭建一个Groupserver，同步不同系统的用户组织信息，并提供api用于获取用户所属组织。
+
+传送门：待续
 
 ## 参考
 
