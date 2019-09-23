@@ -6,6 +6,119 @@ kubernetes集群搭建好以后，监控其健康状况便是一件重要的事�
 
 下面介绍如何使用Prometheus：
 
+# 升级 helm
+
+以ubuntu为例：
+
+```bash
+wget https://get.helm.sh/helm-v2.14.3-linux-amd64.tar.gz
+tar -zxvf helm-v2.14.3-linux-amd64.tar.gz
+sudo mv linux-amd64/helm /usr/local/bin/helm
+helm init --upgrade
+```
+
+参考：https://helm.sh/docs/using_helm/#from-the-binary-releases
+
+# 安装 Prometheus
+
+    helm install --name prometheus --namespace monitoring stable/prometheus-operator --set prometheusOperator.createCustomResource=false -f values.yaml
+
+values.yaml：
+```yaml
+prometheusOperator.nodeSelector:
+  mediatek/role: db
+prometheusOperator.admissionWebhooks.patch.nodeSelector:
+  mediatek/role: job
+prometheus.prometheusSpec.nodeSelector:
+  mediatek/role: db
+alertmanager.alertmanagerSpec.nodeSelector:
+  mediatek/role: app
+grafana:
+  persistence:
+    enabled: true
+    type: pvc
+    existingClaim: prometheus-prometheus-migration-prometheus-db-prometheus-prometheus-migration-prometheus-0
+    accessModes: ReadWriteMany
+    subPath: grafana
+#  ingress:
+#    enabled: true
+```
+
+pv.yaml
+```yaml
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: pvc-prometheus-migration-prometheus-0
+spec:
+  accessModes:
+  - ReadWriteMany
+  capacity:
+    storage: 12Gi
+  nfs:
+    path: /data/prometheus
+    server: xxxxx
+  persistentVolumeReclaimPolicy: Retain
+  storageClassName: prometheus
+  volumeMode: Filesystem
+```
+
+ps. /data/prometheus 路径要提前创建好
+
+pvc.yaml
+```yaml
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  labels:
+    app: prometheus
+    prometheus: prometheus-migration-prometheus
+  name: prometheus-prometheus-migration-prometheus-db-prometheus-prometheus-migration-prometheus-0
+  namespace: monitoring
+spec:
+  accessModes:
+  - ReadWriteMany
+  dataSource: null
+  resources:
+    requests:
+      storage: 12Gi
+  storageClassName: prometheus
+  volumeMode: Filesystem
+  volumeName: pvc-prometheus-migration-prometheus-0
+```
+
+如果mount nfs路径，则需要在每台node上启用服务：
+
+```bash
+sudo apt-get install nfs-common -y
+sudo su
+systemctl enable rpcbind && systemctl start rpcbind
+systemctl enable rpc-statd && systemctl start rpc-statd
+```
+
+创建ingress
+```yaml
+apiVersion: extensions/v1beta1
+kind: Ingress
+metadata:
+  name: grafana
+  namespace: monitoring
+spec:
+  rules:
+  - host: grafana.monitoring.xxxxxx.xip.io
+    http: &http_rules
+      paths:
+      - backend:
+          serviceName: prometheus-grafana
+          servicePort: 80
+  - host: grafana.example.com
+    http: *http_rules
+```
+
+--------------------------------------------------
+
+如下是旧版
+
 # 安装 helm
 
 参考：[kubernetes使用helm部署服务](http://www.supperxin.com/Coding/Details/install-service-using-helm-in-kubernetes)
