@@ -23,6 +23,23 @@ helm init --upgrade
 
     helm install --name prometheus --namespace monitoring stable/prometheus-operator --set prometheusOperator.createCustomResource=false -f values.yaml
 
+ps. 可能会出现错误，xxx already exists
+
+解决办法：
+```
+kubectl delete crd prometheusrules.monitoring.coreos.com
+kubectl delete crd servicemonitors.monitoring.coreos.com
+kubectl delete crd alertmanagers.monitoring.coreos.com
+kubectl delete crd prometheuses.monitoring.coreos.com
+kubectl delete crd alertmanagers.monitoring.coreos.com
+kubectl delete crd podmonitors.monitoring.coreos.com
+```
+
+参考：
+
+    https://github.com/helm/charts/issues/10316
+
+
 values.yaml：
 ```yaml
 prometheusOperator.nodeSelector:

@@ -67,6 +67,16 @@ GROUP BY "time"
 ORDER BY "time"
 ```
 
+实际使用过程中，$__interval计算出来的间隔会非常小，不一定能满足一些需求，比如监控访问量，此时可以手动创建inteval类型的变量解决：
+
+1. Create variable of type Interval called $autoInterval
+2. Values: 1m,10m,30m,1h,6h,12h,1d,7d,14d,30d,90d
+3. Auto Option: On
+4. Step Count: 20
+5. Hide: Variable
+6. Change $__timeGroup("Created", $__interval) to  $__timeGroup("Created", $autoInternal, 0)
+
 # 参考：
 
 * [Using PostgreSQL in Grafana](http://docs.grafana.org/features/datasources/postgres)
+* [Interval parsing error for intervals values expressed in days](https://github.com/grafana/grafana/issues/11431)
