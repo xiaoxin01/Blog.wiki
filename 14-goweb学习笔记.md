@@ -228,3 +228,60 @@ func testAddUser(t *testing.T) {
 执行测试：
 
 	go test [-v]
+
+## 处理请求
+
+net/http包
+
+type Request
+
+PostForm字段，获取Post的参数, url.Values类型，必须先调用Request.ParseForm方法
+
+如果enctype=multipart/form-data（文件上传），则需要通过MultipartForm字段
+
+FormValue和PostFormValue来直接获取参数，必要时会隐式调用ParseForm/ParseMultipartForm方法
+
+## 响应客户端
+
+* w.Write([]byte("hello world"))
+* w.Write([]byte(`<header>...</header>`))
+* 返回json，w.Header().Set("Content-Type", "application/json")
+
+重定向：
+
+```go
+//必须先设置header再设置302
+w.Header().Set("Location", "http://www.baidu.com")
+w.WriteHeader(302)
+```
+
+# 模板引擎
+
+text/template, html/template
+
+```go
+package main
+
+import "http/template"
+import "net/http"
+
+func handler(w http.ResponseWriter, r *http.Request) {
+	t, _ := template.ParseFiles("index.html")
+	// template.ParseGlob("*.html") // 解析多个文件
+	t.Execute(w, "")
+	// t.ExecuteTemplate(w, "index2.html") // 执行index2.html模板
+}
+
+func main() {
+	// 处理静态资源
+	http.HandleFunc("/static/", http.StripPrefix("/static/", http.FileServer(http.Dir("views/static/"))))
+	// 直接去html页面
+	http.HandleFunc("/pages/", http.StripPrefix("/pages/", http.FileServer(http.Dir("views/pages/"))))
+	http.HandleFunc("/", &handler)
+    http.ListenAndServe(":8080", nil)
+}
+```
+
+可以用template.Must方法来处理模板的错误
+
+16
