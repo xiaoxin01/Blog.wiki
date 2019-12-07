@@ -215,6 +215,7 @@ func TestMain(t *testing.M) {
 
 func TestUser(t *testing.T) {
 	t.Run("Test add user", testAddUser)
+	t.Run("Test delete user", testDeleteUser)
 }
 
 func testAddUser(t *testing.T) {
@@ -222,6 +223,10 @@ func testAddUser(t *testing.T) {
 
 	user.InsertUser1()
 	user.InsertUser2()
+}
+
+func testDeleteUser(t *testing.T) {
+	...
 }
 ```
 
@@ -284,4 +289,129 @@ func main() {
 
 可以用template.Must方法来处理模板的错误
 
-16
+## action
+
+```go
+// index.html
+	}
+		传过来的是true
+	{{else}}
+		传过来的不是true
+	{{end}}
+```
+
+```go
+{{range .}}
+	// 这里的.和上面的.不同
+	遍历的元素是 {{.}} </br>
+		值有 {{.ID}} </br>
+		值有 {{.Name}} </br>
+{{else}}
+	没有元素
+{{end}}
+
+// 另一种遍历方式，设置变量
+{{range $k, $v := .}}
+	键是{{$k}} 值是{{$v}}
+{{end}}
+```
+
+### 设置动作，在with作用域，.变成with设置的值
+
+```go
+{{with "修改一下"}}
+	修改后的值 {{.}}
+{{end}}
+
+
+{{with ""}}
+	修改后的值 {{.}}
+{{else}}
+	原来的值 {{.}}
+{{end}}
+```
+
+### 包含动作
+
+一个模板里面包含另外一个模板
+
+```go
+
+{{template: "share.html"}}
+{{template: "details.html", arg}}
+```
+
+### 定义动作
+
+定义网页布局，抽象出相同内容
+
+```go
+{{define "_layout"}}
+	<html>
+		<head></head>
+		<body>
+		{{template "content"}}
+		{{end}}
+		</body>
+	</html>
+{{end}}
+
+{{define "content"}}
+{{end}}
+```
+
+### 块动作
+
+定义默认模板
+
+```go
+{{define "_layout"}}
+	<html>
+		<head></head>
+		<body>
+		{{block "content"}}
+			这是默认的模板，可以被覆盖
+		{{end}}
+		</body>
+	</html>
+{{end}}
+```
+
+# Cookie
+
+## 设置Cookie
+```go
+cookie1 = http.Cookie{
+	Name: "User",
+	Value: "Admin",
+	MaxAge: 60, // 60秒过期
+}
+// 没有设置过期，默认会话级别
+cookie2 = http.Cookie{
+	Name: "User",
+	Value: "Operator",
+}
+
+// 方法1
+w.Header().Set("Set-Cookie", cookie1.String())
+// 方法2
+http.SetCookie(w, &cookie2)
+
+```
+
+## 获取Cookie
+
+```go
+// 方法1
+cookies := r.Header["cookie"]
+// 方法2
+cookie, _ := r.Cookie("User")
+```
+
+## 删除Cookie
+
+```go
+cookie.MaxAge = -1 // 任何小于0的值
+http.SetCookie(w, &cookie)
+```
+
