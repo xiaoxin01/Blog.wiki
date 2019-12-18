@@ -128,6 +128,14 @@ auto-aof-rewrite-min-size: 64mb
 
 # 发布订阅
 
+```bash
+# 列举当前所有的channel
+pubsub channels
+
+# 查看某些channel的订阅数量
+pubsub numsub [channel-name]
+```
+
 # 复制(master/slaver)
 
 读写分离
