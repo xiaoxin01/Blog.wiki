@@ -11,7 +11,34 @@ redis的value最大支持512M，但是请不要将内存当硬盘用
 
 3v（海量，多样，实时）+3高（高性能，高并发，高扩展）
 
-14
+mongodb：分布式文件系统
+
+ACID
+
+CAP：强一致性，可用性，分区容错性：3选2
+
+BASE：基本可用，软状态，最终一致
+
+分布式：不同的服务器部署不同的模块；集群：不同的服务器部署相同的模块
+
+# redis
+
+remote directory server
+
+/usr/local/bin
+
+查看进程是否有启动：
+
+    ps -ef | grep redis
+
+## redis特性
+
+* 单进程，epoll，提高大并发连接少量活跃的CPU利用率
+* 默认16个数据库
+* select：选库
+* dbsize：key的数量
+* flushdb：清空当前库
+* flushall：情况所有库
 
 ## key
 
@@ -49,7 +76,7 @@ srem：删除集合中的元素
 srandmember key n：随机返回集合的n个元素值
 spop：随机取值并删除
 smove set1 set2 value1：将集合的元素移动到另一个集合
-sdiff/sinter/suniom set1 set2：差集，交集，并集，注意，sdiff是在set1的集合中取，比如[1,2], [2,3]的sdiff返回1，没有3 
+sdiff/sinter/suniom set1 set2：差集，交集，并集，注意，sdiff是在set1的集合中取，比如[1,2], [2,3]的sdiff返回1，没有3
 
 ## hash
 
