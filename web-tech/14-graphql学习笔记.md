@@ -1,3 +1,7 @@
+## GraphQL核心概念
+
+https://segmentfault.com/a/1190000014131950
+
 ## mutation
 
 mutation定义的类型用input修饰，如
