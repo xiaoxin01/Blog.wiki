@@ -102,4 +102,93 @@ zrevrank：获取倒数排名
 zrevrange：倒数排名
 zrevrangebyscore 90 60：注意这个分数要倒过来
 
+<<<<<<< HEAD:14-redis学习笔记.md
 47
+=======
+# redis.conf
+
+```bash
+# 获取redis当前启动路径
+config get dir
+# 设置认证
+config set requirepass "123456"
+
+```
+
+```conf
+
+# 设置缓存过期策略
+maxmemory-policy
+# 样本数，对于非精确算法，先选出这些样本然后再比对
+maxmemory-simples
+```
+
+# redis的持久化,19
+
+* rdb：内存快照，复制新进程写入文件dump.rdb
+  * 配置：save [time] [changes]
+  * save/bgsave命令手动备份
+* aof：以日志的形式记录每个写操作，追加记录到文件中
+  * Appendfsync
+    * Always：同步持久化，每次数据发生变更立即同步到磁盘
+    * Everysec：默认值，每秒同步，可能会丢失1秒内的数据
+    * No：交给操作系统来完成
+
+aof文件会优于rdb文件先加载，当aof文件损坏时，redis会无法启动，此时可以用reds-check-aof --fix来修复aof文件的错误
+
+当aof文件是上一次rewirte的一倍大小时，且大小超过64M时，启动rewrite，优化aof文件大小
+
+auto-aof-rewrite-percentage: 100
+auto-aof-rewrite-min-size: 64mb
+
+# 实务
+
+* multi
+* exec
+* discard
+* watch
+* unwatch
+
+注意，在执行实务时，有两种情况：
+1. 命令错误，在加入命令队列的时候就会报错，并且执行的时候，全部命令都失败
+2. 运行时错误，在加入命令队列的时候没报错，执行的时候，只有该命令失败，其他命令正常执行
+
+* 悲观锁：怕不一致，所以加锁
+* 乐观锁：没人同时改，不加锁，但更新之前判断数据有无更改（通过版本号），适用于读多写少
+
+# 发布订阅
+
+```bash
+# 列举当前所有的channel
+pubsub channels
+
+# 查看某些channel的订阅数量
+pubsub numsub [channel-name]
+```
+
+# 复制(master/slaver)
+
+读写分离
+
+    slaveof ip port
+
+注意：
+1. 主机挂了，从机的身份不会改变，但是仍然可读；主机恢复后可继续保持原有主从状态
+2. 从机挂了，再启动的时候，需要重新运行slaveof命令，才可以恢复从机的身份
+
+变为master：
+    slaveof no one
+
+## 哨兵模式（sentinel）
+
+自动选择master
+
+    redis-sentinel xx.conf
+
+缺点：
+* 复制延迟
+* 主从太多时，会加重负担
+
+
+
+>>>>>>> 76a8d71a9ffa162b9c723dc5b8e59fef4e4f772c:web-tech/14-redis学习笔记.md
