@@ -116,6 +116,45 @@ db.collection.insert(arr)
 
 11_0
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+导入数据：
+
+    mongoimport -d [database] -c [collection] --file [datafile] -u [username] -p [password] -h localhost:27017 --authenticationDatabase admin
+
+查询：
+
+    db.collection.find(query, projection)
+    db.getCollection([collection]).find({field:{$regex:"[text]"}})
+
+返回指定的field：
+
+    {"id":1, "description":1}
+
+
+连接字符串：
+
+    mongodb://[username:password@]host1[:port1][,...hostN[:portN]][/[database][?options]]
+
+https://docs.mongodb.com/manual/reference/connection-string/
+
+
+.net core使用mongodb
+
+    https://docs.microsoft.com/en-us/aspnet/core/tutorials/first-mongo-app?view=aspnetcore-3.1&tabs=visual-studio
+
+
 # 参考：
 
 [mongodb manual](https://docs.mongodb.com/manual/https://docs.mongodb.com/manual/)
