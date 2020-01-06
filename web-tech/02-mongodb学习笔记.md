@@ -59,7 +59,51 @@ The maximum BSON document size is 16 megabytes.
 
 ## query
 
+    db.collection.find(query, projection)
+
+```json
+{ "_id": "apples", "qty": 5 }
+{ "_id": "bananas", "qty": 7 }
+{ "_id": "oranges", "qty": { "in stock": 8, "ordered": 12 } }
+{ "_id": "avocados", "qty": "fourteen" }
+```
+
 查询内嵌文档时，必须加引号："hobby.movies":"hero"
+
+### Comparison
+
+| Name | Description                                                         |
+| ---- | ------------------------------------------------------------------- |
+| $eq  | Matches values that are equal to a specified value.                 |
+| $gt  | Matches values that are greater than a specified value.             |
+| $gte | Matches values that are greater than or equal to a specified value. |
+| $in  | Matches any of the values specified in an array.                    |
+| $lt  | Matches values that are less than a specified value.                |
+| $lte | Matches values that are less than or equal to a specified value.    |
+| $ne  | Matches all values that are not equal to a specified value.         |
+| $nin | Matches none of the values specified in an array.                   |
+
+### Logical
+
+| Name | Description                                                                                             |
+| ---- | ------------------------------------------------------------------------------------------------------- |
+| $and | Joins query clauses with a logical AND returns all documents that match the conditions of both clauses. |
+| $not | Inverts the effect of a query expression and returns documents that do not match the query expression.  |
+| $nor | Joins query clauses with a logical NOR returns all documents that fail to match both clauses.           |
+| $or  | Joins query clauses with a logical OR returns all documents that match the conditions of either clause. |
+
+[更多查询操作符](https://docs.mongodb.com/manual/reference/operator/query/)
+
+### sort
+
+| Value | Description |
+| ----- | ----------- |
+| 1     | 升序        |
+| -1    | 降序        |
+
+### 只返回指定字段
+
+p
 
 ## update
 
@@ -75,7 +119,7 @@ Fields
 | Name         | Description                                                                                                                                   |
 | ------------ | --------------------------------------------------------------------------------------------------------------------------------------------- |
 | $currentDate | Sets the value of a field to current date, either as a Date or a Timestamp.                                                                   |
-| $inc         | Increments the value of the field by the specified amount.                                                                                    |
+| $inc         | 自增，set money = money + 100 -> $inc: {money: 100}                                                                                           |
 | $min         | Only updates the field if the specified value is less than the existing field value.                                                          |
 | $max         | Only updates the field if the specified value is greater than the existing field value.                                                       |
 | $mul         | Multiplies the value of the field by the specified amount.                                                                                    |
@@ -106,6 +150,8 @@ dropDatabase()：删除database
 
 ## code
 
+可以用类似js的语法来写代码段
+
 ```
 var arr = [];
 for(var i=0; i<1000; i++) {
@@ -114,7 +160,42 @@ for(var i=0; i<1000; i++) {
 db.collection.insert(arr)
 ```
 
-11_0
+# Data Model
+
+## Reference
+
+* 一对一
+* 一对多/多对一
+* 多对多
+
+两种方式：
+1. Embedded Data, 内嵌文档
+
+一般来说，下述情况建议使用内嵌数据：
+
+* 数据对象之间有 “contains” (包含) 关系。 参见 一对一关系建模：内嵌文档模型。
+* 数据对象之间有一对多的关系。 这些情况下 “多个”或者子文档会经常和父文档一起被显示和查看。请参见 一对多关系建模： 内嵌文档模型。
+  * 比如 address 信息会经常和 name 字段一起被查询出来并显示， 那么应用程序必须发出额外的请求去解析并读取父文档。在这里更好的选择是把 address 数据直接内嵌到 patron 文档里面
+
+2. reference
+
+一般来说，在下述情况下可以使用规范化模型：
+
+* 当内嵌数据会导致很多数据的重复，并且读性能的优势又不足于盖过数据重复的弊端时候。
+* 需要表达比较复杂的多对多关系的时候。
+* 大型多层次结构数据集。
+
+## 数据建模
+
+树形结构（可用于获取父子，祖先关系，取决于业务逻辑）：
+
+[data-models-tree-structures](https://docs.mongodb.com/manual/applications/data-models-tree-structures/)
+
+# 副本
+
+# 分片
+
+更多参考：[data-model-operations](https://docs.mongodb.com/manual/core/data-model-operations/)
 
 # 参考：
 
