@@ -90,6 +90,7 @@ RUN dotnet publish "projecta.csproj" -c Release -o /app
 FROM base AS final
 WORKDIR /app
 COPY --from=publish /app .
+COPY --from=nodeBuild /app/build/. ./ClientApp/build/
 ENTRYPOINT ["dotnet", "projecta.dll"]
 ```
 
@@ -115,3 +116,30 @@ ENTRYPOINT ["dotnet", "projecta.dll"]
     COPY ./src ./src
 
 这步也会把前端的ClientApp也加入进去，导致如果只是修改前端的code，也会让后端的这段重新build，这里是可以再继续优化的地方，未来再进行
+
+
+## 后续
+
+有尝试做进一步优化，希望能够缓存node_modules的内容，让每次构建的时候不用重复下载。
+
+首先，在构建的时候为nodeBuild stage创建一个tag：
+
+    docker build --target nodeBuild -t projecta-build:latest .
+
+然后在构建脚本中，每次构建完成，都将node_modules从build镜像中复制出来，以供下次build使用
+
+```bash
+CID=$(docker create projecta-build:latest)
+docker cp ${CID}:/app/node_modules/. node_modules/
+docker rm ${CID}
+```
+
+在dockerfile中添加：
+
+    COPY node_modules/. /app/node_modules/
+
+
+## 参考
+
+* [multistage-build](https://docs.docker.com/develop/develop-images/multistage-build/)
+* [copying image files from image](https://github.com/moby/moby/issues/34592)

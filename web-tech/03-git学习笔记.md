@@ -392,6 +392,84 @@ git filter-branch --commit-filter '
 
 [重写历史](https://git-scm.com/book/zh/v2/Git-%E5%B7%A5%E5%85%B7-%E9%87%8D%E5%86%99%E5%8E%86%E5%8F%B2)
 
+## 重置揭密
+
+HEAD 是当前分支引用的指针，它总是指向该分支上的最后一次提交。 这表示 HEAD 将是下一次提交的父结点。 通常，理解 HEAD 的最简方式，就是将它看做 你的上一次提交 的快照。
+
+索引是你的 预期的下一次提交。 我们也会将这个概念引用为 Git 的“暂存区域”，这就是当你运行 git commit 时 Git 看起来的样子。
+
+工作目录会将它们解包为实际的文件以便编辑。 你可以把工作目录当做 沙盒。在你将修改提交到暂存区并记录到历史之前，可以随意更改。
+
+![reset-workflow](https://git-scm.com/book/en/v2/images/reset-workflow.png)
+
+reset 命令会以特定的顺序重写这三棵树，在你指定以下选项时停止：
+
+1. 移动 HEAD 分支的指向 （若指定了 --soft，则到此停止）
+2. 使索引看起来像 HEAD （若未指定 --hard，则到此停止）
+3. 使工作目录看起来像索引
+
+假如我们运行 git reset file.txt （这其实是 git reset --mixed HEAD file.txt 的简写形式，因为你既没有指定一个提交的 SHA-1 或分支，也没有指定 --soft 或 --hard），它会：
+
+1. 移动 HEAD 分支的指向 （已跳过）
+2. 让索引看起来像 HEAD （到此处停止）
+
+它有 取消暂存文件 的实际效果，正好和 git add 相反。
+
+* git reset eb43bf file.txt：从某个commit拉取文件
+* git reset --soft [commit]：可以通过此方法来压缩提交
+
+### checkout 和 reset
+
+和 reset 一样，checkout 也操纵三棵树，不过它有一点不同，这取决于你是否传给该命令一个文件路径。
+
+不带路径时
+
+1. checkout 对工作目录是安全的，它会通过检查来确保不会将已更改的文件弄丢。 它会在工作目录中先试着简单合并一下，这样所有_还未修改过的_文件都会被更新。而 reset --hard 则会不做检查就全面地替换所有东西。
+2. 第二个重要的区别是如何更新 HEAD。 reset 会移动 HEAD 分支的指向，而 checkout 只会移动 HEAD 自身来指向另一个分支。
+
+下面的速查表列出了命令对树的影响。 “HEAD” 一列中的 “REF” 表示该命令移动了 HEAD 指向的分支引用，而 “HEAD” 则表示只移动了 HEAD 自身。 特别注意 WD Safe? 一列——如果它标记为 NO，那么运行该命令之前请考虑一下。	
+
+ |                          | HEAD | Index | Workdir | WD Safe? |
+ | ------------------------ | ---- | ----- | ------- | -------- |
+ | **Commit Level**         |      |       |         |
+ | reset --soft [commit]    | REF  | NO    | NO      | YES      |
+ | reset [commit]           | REF  | YES   | NO      | YES      |
+ | reset --hard [commit]    | REF  | YES   | YES     | NO       |
+ | checkout [commit]        | HEAD | YES   | YES     | YES      |
+ | **File Level**           |      |       |         |
+ | reset (commit) [file]    | NO   | YES   | NO      | YES      |
+ | checkout (commit) [file] | NO   | YES   | YES     | NO       |
+
+[reset-checkout](https://git-scm.com/book/zh/v2/Git-%E5%B7%A5%E5%85%B7-%E9%87%8D%E7%BD%AE%E6%8F%AD%E5%AF%86)
+
+## 高级合并
+
+[高级合并](https://git-scm.com/book/zh/v2/Git-%E5%B7%A5%E5%85%B7-%E9%AB%98%E7%BA%A7%E5%90%88%E5%B9%B6)
+
+## Rerere
+
+[Rerere](https://git-scm.com/book/zh/v2/Git-%E5%B7%A5%E5%85%B7-Rerere)
+
+## 子模块
+
+有种情况我们经常会遇到：某个工作中的项目需要包含并使用另一个项目。 也许是第三方库，或者你独立开发的，用于多个父项目的库。 现在问题来了：你想要把它们当做两个独立的项目，同时又想在一个项目中使用另一个。
+
+[子模块](https://git-scm.com/book/zh/v2/Git-%E5%B7%A5%E5%85%B7-%E5%AD%90%E6%A8%A1%E5%9D%97)
+
+## 打包
+
+Git 可以将它的数据“打包”到一个文件中。 这在许多场景中都很有用。 有可能你的网络中断了，但你又希望将你的提交传给你的合作者们。 可能你不在办公网中并且出于安全考虑没有给你接入内网的权限。 可能你的无线、有线网卡坏掉了。 可能你现在没有共享服务器的权限，你又希望通过邮件将更新发送给别人，却不希望通过 format-patch 的方式传输 40 个提交。
+
+这些情况下 git bundle 就会很有用。 bundle 命令会将 git push 命令所传输的所有内容打包成一个二进制文件，你可以将这个文件通过邮件或者闪存传给其他人，然后解包到其他的仓库中。
+
+## 替换
+
+replace 命令可以让你在 Git 中指定一个对象并可以声称“每次你遇到这个 Git 对象时，假装它是其他的东西”。 在你用一个不同的提交替换历史中的一个提交时，这会非常有用。
+
+例如，你有一个大型的代码历史并想把自己的仓库分成一个短的历史和一个更大更长久的历史，短历史供新的开发者使用，后者给喜欢数据挖掘的人使用。 你可以通过用新仓库中最早的提交 replace 老仓库中最新的提交来连接历史，这种方式可以把一条历史移植到其他历史上。 这意味着你不用在新历史中真正替换每一个提交（因为历史来源会影响 SHA 的值），你可以加入他们。
+
+[替换](https://git-scm.com/book/zh/v2/Git-%E5%B7%A5%E5%85%B7-%E6%9B%BF%E6%8D%A2)
+
 # 参考
 
 * [git book](https://git-scm.com/book/zh/v2/)
