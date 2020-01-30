@@ -11,6 +11,9 @@ FROM golang:1.13.4 as builder
 # Add Maintainer Info
 LABEL maintainer="Your name <your.email@example.com>"
 
+# Set go proxy in china
+ENV GOPROXY=https://goproxy.io
+
 # Set the Current Working Directory inside the container
 WORKDIR /app
 
@@ -27,7 +30,7 @@ COPY . .
 RUN CGO_ENABLED=0 GOOS=linux go build -a -installsuffix cgo -o main .
 
 ######## Start a new stage from scratch #######
-FROM alpine:3.10.3  
+FROM alpine:3.10.3
 
 RUN apk --no-cache add ca-certificates
 
@@ -40,7 +43,7 @@ COPY --from=builder /app/main *.conf .
 # EXPOSE 8080
 
 # Command to run the executable
-CMD ["./main"] 
+CMD ["./main"]
 ```
 
 利用multiple stage构建的image镜像仅包含需要的内容，会非常的小，节省大量空间。
