@@ -55,3 +55,12 @@ commit之后，就可以在项目的 action 下面查看历史：
 上述 yaml 文件，指定只要发生 push 动作，就会执行部署。
 
 可以通过如下链接查看更多的控制方式：[workflow-syntax-for-github-actions](https://help.github.com/en/actions/automating-your-workflow-with-github-actions/workflow-syntax-for-github-actions#on)
+
+
+## 给项目加个构建图标
+
+当项目启用action以后，可以通过下面的地址得到某个 workflow 的状态图标：
+
+    https://github.com/<OWNER>/<REPOSITORY>/workflows/<WORKFLOW_FILE_PATH>/badge.svg
+
+![](https://help.github.com/assets/images/help/repository/actions-workflow-status-badge.png)
