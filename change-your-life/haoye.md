@@ -93,3 +93,11 @@ PDCA
 2. 显示双手，取得信任度
 3. 自我揭露，由浅入深
 4. 营造共鸣
+
+## [为什么你没运气](https://www.youtube.com/watch?v=EkyXQFzaKdI)
+
+![3Y5uon.jpg](https://s2.ax1x.com/2020/02/25/3Y5uon.jpg)
+
+1. Easy life, easy game
+2. Learn more skills && knowledge
+3. More habits, more change
