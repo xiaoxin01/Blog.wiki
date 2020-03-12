@@ -149,6 +149,7 @@ Table 1. git log --pretty=format 常用的选项
 | %cr  | 提交日期，按多久以前的方式显示              |
 | %s   | 提交说明                                    |
 
+更多格式参考：[pretty-formats](https://git-scm.com/docs/pretty-formats)
 
 更多参考：[Git 基础 - 查看提交历史](https://git-scm.com/book/zh/v2/Git-%E5%9F%BA%E7%A1%80-%E6%9F%A5%E7%9C%8B%E6%8F%90%E4%BA%A4%E5%8E%86%E5%8F%B2)
 
@@ -469,6 +470,61 @@ replace 命令可以让你在 Git 中指定一个对象并可以声称“每次�
 例如，你有一个大型的代码历史并想把自己的仓库分成一个短的历史和一个更大更长久的历史，短历史供新的开发者使用，后者给喜欢数据挖掘的人使用。 你可以通过用新仓库中最早的提交 replace 老仓库中最新的提交来连接历史，这种方式可以把一条历史移植到其他历史上。 这意味着你不用在新历史中真正替换每一个提交（因为历史来源会影响 SHA 的值），你可以加入他们。
 
 [替换](https://git-scm.com/book/zh/v2/Git-%E5%B7%A5%E5%85%B7-%E6%9B%BF%E6%8D%A2)
+
+# 10. Git 内部原理
+
+在.git目录中有如下文件：
+
+```bash
+$ ls -F1
+HEAD # 指示目前被检出的分支
+config # 包含项目特有的配置选项
+description # 仅供 GitWeb 程序使用
+hooks/ # 包含客户端或服务端的钩子脚本（hook scripts）
+info/ # 包含一个全局性排除（global exclude）文件，用以放置那些不希望被记录在 .gitignore 文件中的忽略模式（ignored patterns）。
+objects/ # 存储所有数据内容
+refs/ # 存储指向数据（分支）的提交对象的指针
+```
+
+## 10.2 Git 内部原理 - Git 对象
+
+Git 是一个内容寻址文件系统。Git 的核心部分是一个简单的键值对数据库（key-value data store）。
+
+可以向该数据库插入任意类型的内容，它会返回一个键值，通过该键值可以在任意时刻再次检索（retrieve）该内容。
+
+```bash
+# hash-object 命令输出一个长度为 40 个字符的校验和。 这是一个 SHA-1 哈希值
+$ echo 'test content' | git hash-object -w --stdin
+d670460b4b4aece5915caf5c68d12f560a9fe3e4
+# -w 选项指示 hash-object 命令存储数据对象；若不指定此选项，则该命令仅返回对应的键值。 --stdin 选项则指示该命令从标准输入读取内容；若不指定此选项，则须在命令尾部给出待存储文件的路径。 
+
+# 校验和的前两个字符用于命名子目录，余下的 38 个字符则用作文件名。
+$ find .git/objects -type f
+.git/objects/d6/70460b4b4aece5915caf5c68d12f560a9fe3e4
+
+# cat-file 指定 -p 选项可指示该命令自动判断内容的类型，并为我们显示格式友好的内容：
+$ git cat-file -p d670460b4b4aece5915caf5c68d12f560a9fe3e4
+test content
+```
+
+### 树对象
+
+Git 所有内容均以树对象和数据对象的形式存储，其中树对象对应了 UNIX 中的目录项，数据对象则大致上对应了 inodes 或文件内容。 
+
+一个树对象包含了一条或多条树对象记录（tree entry），每条记录含有一个指向数据对象或者子树对象的 SHA-1 指针，以及相应的模式、类型、文件名信息。 
+
+```bash
+$ git cat-file -p master^{tree}
+100644 blob a906cb2a4a904a152e80877d4088654daad0c859      README
+100644 blob 8f94139338f9404f26296befa88755fc2598c289      Rakefile
+040000 tree 99f1a6d12cb4b6f19c8655fca46c3ecf317074e0      lib
+```
+
+![tree-obj](https://git-scm.com/book/en/v2/images/data-model-1.png)
+
+树对象的内容大致如下：
+
+![](https://git-scm.com/book/en/v2/images/data-model-3.png)
 
 # 参考
 
